@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environment
+venv/
+
+# SQLite
+db.sqlite3
+
+# Environment Variables
+.env

@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Invoice{% endblock %}
+
+{% block content %}
+
+<div class="page-title">
+
+    <h2>Invoice</h2>
+
+    <p>Customer Purchase Invoice</p>
+
+</div>
+
+
+<!-- Customer Email -->
+
+<div style="margin-bottom:20px;">
+
+    <strong>Customer Email :</strong>
+
+    {{ bill.customer_email }}
+
+</div>
+
+
+<!-- Products -->
+
+<table>
+    <thead>
+        <tr>
+            <th>Product ID</th>
+
+            <th>Product Name</th>
+
+            <th>Unit Price</th>
+
+            <th>Quantity</th>
+
+            <th>Purchase Price</th>
+
+            <th>Tax %</th>
+
+            <th>Tax Amount</th>
+
+            <th>Total</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for item in items %}
+
+        <tr>
+
+            <td>{{ item.product.product_id }}</td>
+
+            <td>{{ item.product.name }}</td>
+
+            <td>₹ {{ item.unit_price }}</td>
+
+            <td>{{ item.quantity }}</td>
+
+            <td>₹ {{ item.purchase_price }}</td>
+
+            <td>{{ item.tax_percentage }}%</td>
+
+            <td>₹ {{ item.tax_amount }}</td>
+
+            <td>₹ {{ item.total_amount }}</td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="8" style="text-align:center;">
+
+                No Products Purchased
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+
+<br><br>
+
+
+<!-- Summary -->
+
+<div class="billing-layout">
+
+
+    <!-- Left -->
+
+    <div class="left-panel">
+
+        <h3>
+
+            Balance Denominations
+
+        </h3>
+
+        <br>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Denomination</th>
+
+                    <th>Count</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for note,count in bill.balance_denominations.items %}
+
+                <tr>
+
+                    <td>₹ {{ note }}</td>
+
+                    <td>{{ count }}</td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="2">
+
+                        No Balance
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+
+    <!-- Right -->
+
+    <div class="right-panel">
+
+        <h3>
+
+            Bill Summary
+
+        </h3>
+
+        <br>
+
+        <table>
+
+            <tr>
+
+                <td>Total Price (Without Tax)</td>
+
+                <td style="text-align:right;">
+
+                    ₹ {{ bill.subtotal }}
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>Total Tax Payable</td>
+
+                <td style="text-align:right;">
+
+                    ₹ {{ bill.tax_amount }}
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td><strong>Net Price</strong></td>
+
+                <td style="text-align:right;">
+
+                    <strong>
+
+                        ₹ {{ bill.grand_total }}
+
+                    </strong>
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>Rounded Amount</td>
+
+                <td style="text-align:right;">
+
+                    ₹ {{ bill.grand_total|floatformat:0 }}
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>Paid Amount</td>
+
+                <td style="text-align:right;">
+
+                    ₹ {{ bill.paid_amount }}
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>
+
+                    <strong>
+
+                        Balance Payable
+
+                    </strong>
+
+                </td>
+
+                <td style="text-align:right;">
+
+                    <strong>
+
+                        ₹ {{ bill.balance_amount }}
+
+                    </strong>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<br>
+
+
+<div class="button-group">
+
+    <button
+        type="button"
+        class="btn btn-primary"
+        onclick="window.print()">
+
+        Print
+
+    </button>
+
+    {% comment %} <button
+        type="button"
+        class="btn btn-success">
+
+        Download PDF
+
+    </button>
+
+    <button
+        type="button"
+        class="btn btn-secondary">
+
+        Send Email
+
+    </button> {% endcomment %}
+
+</div>
+
+{% endblock %}

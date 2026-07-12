@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Purchase History{% endblock %}
+
+{% block content %}
+
+<div class="page-title">
+
+    <h2>Purchase History</h2>
+
+    <p>Search customer purchases and view previous invoices</p>
+
+</div>
+
+
+<!-- Search -->
+
+<div class="card">
+
+    <div class="card-header">
+
+        Search Customer
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="GET">
+
+            <div class="search-section">
+
+                <div class="form-group">
+
+                    <label>
+
+                        Customer Email
+
+                    </label>
+
+                    <select
+                        name="customer_email"
+                        class="form-control">
+
+                        <option value="">
+
+                            All Customers
+
+                        </option>
+
+                        {% for customer in customers %}
+
+                        <option
+                            value="{{ customer }}"
+                            {% if customer == selected_customer %}
+                            selected
+                            {% endif %}>
+
+                            {{ customer }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="search-button">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- Purchase History -->
+
+<div class="card">
+
+    <div class="card-header">
+
+        Purchase History
+
+    </div>
+
+    <div class="card-body">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Bill No</th>
+
+                    <th>Customer Email</th>
+
+                    <th>Date</th>
+
+                    <th>Subtotal</th>
+
+                    <th>Tax</th>
+
+                    <th>Grand Total</th>
+
+                    <th>Paid Amount</th>
+
+                    <th>Balance</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for bill in purchase_detail %}
+
+                <tr>
+
+                    <td>
+
+                        INV-{{ bill.id }}
+
+                    </td>
+
+                    <td>
+
+                        {{ bill.customer_email }}
+
+                    </td>
+
+                    <td>
+
+                        {{ bill.created_at|date:"d-m-Y H:i" }}
+
+                    </td>
+
+                    <td>
+
+                        ₹ {{ bill.subtotal }}
+
+                    </td>
+
+                    <td>
+
+                        ₹ {{ bill.tax_amount }}
+
+                    </td>
+
+                    <td>
+
+                        ₹ {{ bill.grand_total }}
+
+                    </td>
+
+                    <td>
+
+                        ₹ {{ bill.paid_amount }}
+
+                    </td>
+
+                    <td>
+
+                        ₹ {{ bill.balance_amount }}
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="{% url 'invoice' bill.id %}"
+                            class="btn btn-success">
+
+                            View Invoice
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td
+                        colspan="9"
+                        style="text-align:center;padding:30px;">
+
+                        No Purchase History Found
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script src="{% static 'js/history.js' %}"></script>
+
+{% endblock %}
